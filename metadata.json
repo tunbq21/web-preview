@@ -1,0 +1,6 @@
+{
+  "name": "HUBS — Homies ULIS Booking System",
+  "description": "Hệ thống đặt chỗ thông minh qua mã QR tại Homies ULIS – Dự án Nhóm 41 (C4RT1S), Lớp FLF1007, Trường Đại học Ngoại ngữ – ĐHQGHN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

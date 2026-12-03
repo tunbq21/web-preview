@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
+import { SurveyCharts } from '../components/SurveyCharts';
 import { PROJECT_INFO, SURVEY_STATS } from '../data/project';
 import { prefersReducedMotion } from '../utils/haptics';
 
@@ -149,18 +150,14 @@ export const SurveyProblemsSection: React.FC = () => {
                   transition={{ duration: 0.36, delay: index * 0.06 }}
                   className={`p-6 rounded-2xl border flex flex-col justify-between gap-4 shadow-sm transition-shadow hover:shadow-lg ${
                     isHighlighted
-                      ? 'bg-slate-900/85 dark:bg-slate-800/80 backdrop-blur-xl border-slate-700/60 text-white'
+                      ? 'bg-blue-50/90 dark:bg-slate-800/80 backdrop-blur-xl border-blue-200/80 dark:border-slate-700/60 text-slate-950 dark:text-white'
                       : 'hubs-glass text-slate-900 dark:text-slate-100'
                   }`}
                 >
                   <div className="space-y-2">
                     <div
                       className="text-3xl sm:text-4xl font-extrabold tracking-tight"
-                      style={
-                        isHighlighted
-                          ? { color: '#ffffff' }
-                          : { color: 'var(--hubs-primary)' }
-                      }
+                      style={{ color: 'var(--hubs-primary)' }}
                     >
                       <AnimatedNumber
                         value={stat.value}
@@ -175,22 +172,10 @@ export const SurveyProblemsSection: React.FC = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <p
-                      className={`text-sm leading-relaxed ${
-                        isHighlighted
-                          ? 'text-slate-200'
-                          : 'text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
+                    <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {stat.detail}
                     </p>
-                    <p
-                      className={`text-[11px] ${
-                        isHighlighted
-                          ? 'text-slate-400'
-                          : 'text-slate-500 dark:text-slate-400'
-                      }`}
-                    >
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Khảo sát sinh viên ULIS (115 phiếu)
                     </p>
                   </div>
@@ -199,6 +184,9 @@ export const SurveyProblemsSection: React.FC = () => {
             })}
           </div>
         </div>
+
+        {/* Visual Survey Charts */}
+        <SurveyCharts />
       </div>
     </section>
   );

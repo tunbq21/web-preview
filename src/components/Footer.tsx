@@ -41,6 +41,7 @@ export const Footer: React.FC = () => {
             </h3>
             <p>{PROJECT_INFO.address}</p>
             <p className="font-mono-tabular">{PROJECT_INFO.phonePlaceholder}</p>
+            <p className="break-all">{PROJECT_INFO.emailPlaceholder}</p>
             <a
               href={PROJECT_INFO.fanpagePlaceholder}
               target="_blank"

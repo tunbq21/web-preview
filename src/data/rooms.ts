@@ -135,6 +135,8 @@ function buildB2Seats(): Seat[] {
   return seats;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 export const STUDY_ROOMS: StudyRoom[] = [
   {
     id: 'homies-da-nang',
@@ -144,7 +146,7 @@ export const STUDY_ROOMS: StudyRoom[] = [
     description:
       'Không gian mở kết hợp giữa dãy ghế đơn sát cửa sổ và bàn nhóm linh hoạt 4–6 chỗ, phù hợp cho cả tự học và họp nhóm dự án.',
     highlights: ['Bàn nhóm 4–6 người', 'Nhiều ổ cắm', 'Ánh sáng tự nhiên'],
-    imageUrl: '/src/assets/images/room_homies_multipurpose_1796316261124.jpg',
+    imageUrl: `${BASE}src/assets/images/room_homies_multipurpose_1796316261124.jpg`,
     imageAlt: 'Ảnh minh họa ý tưởng không gian Homies đa năng tại ULIS',
     openHours: '07:30 – 20:30',
     seats: buildHomiesSeats(),
@@ -157,7 +159,7 @@ export const STUDY_ROOMS: StudyRoom[] = [
     description:
       'Khu vực ưu tiên sự tập trung cao độ với các dãy bàn đơn bố trí gọn gàng, hạn chế tiếng ồn cho ôn thi và đọc tài liệu.',
     highlights: ['Yên tĩnh tập trung', 'Ổ cắm từng dãy', 'Đèn học dịu mắt'],
-    imageUrl: '/src/assets/images/room_c3_study_1796316264330.jpg',
+    imageUrl: `${BASE}src/assets/images/room_c3_study_1796316264330.jpg`,
     imageAlt: 'Ảnh minh họa ý tưởng Phòng tự học C3 yên tĩnh',
     openHours: '07:30 – 20:00',
     seats: buildC3Seats(),
@@ -170,7 +172,7 @@ export const STUDY_ROOMS: StudyRoom[] = [
     description:
       'Không gian cân bằng giữa dãy bàn đơn dọc cửa sổ và các booth nhóm nhỏ, thuận tiện chuyển đổi giữa học cá nhân và trao đổi cặp.',
     highlights: ['Booth nhóm gọn', 'Cửa sổ thoáng', 'Thuận tiện khu B'],
-    imageUrl: '/src/assets/images/room_b2_study_1796316360657.jpg',
+    imageUrl: `${BASE}src/assets/images/room_b2_study_1796316360657.jpg`,
     imageAlt: 'Ảnh minh họa ý tưởng Phòng tự học B2 với dãy đơn và booth nhóm',
     openHours: '07:30 – 20:00',
     seats: buildB2Seats(),

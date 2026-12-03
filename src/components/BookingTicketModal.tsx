@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { CheckCircle2, Download, Printer, RotateCcw, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { QRCodeCanvas } from 'qrcode.react';
 import type { BookingRecord } from '../types/hubs';
 import { triggerHaptic } from '../utils/haptics';
+import { CulturalCornerOrnaments } from './CulturalMotifs';
 
 interface BookingTicketModalProps {
   booking: BookingRecord | null;
@@ -22,11 +24,16 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
 
   useEffect(() => {
     if (!booking) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [booking, onClose]);
 
   const handleDownloadTicket = () => {
@@ -101,7 +108,7 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
     window.print();
   };
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {booking && (
         <div
@@ -146,7 +153,8 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
 
             {/* Printable Ticket Area */}
             <div id="hubs-printable-ticket" className="p-6 space-y-6">
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-950/60">
+              <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-950/60">
+                <CulturalCornerOrnaments subtle />
                 <div
                   className="px-5 py-4 flex flex-wrap items-center justify-between gap-2"
                   style={{
@@ -280,4 +288,7 @@ export const BookingTicketModal: React.FC<BookingTicketModalProps> = ({
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalContent, document.body);
 };

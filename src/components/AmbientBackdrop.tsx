@@ -50,7 +50,7 @@ export const AmbientBackdrop: React.FC = () => {
       {/* Top Scroll Progress Indicator */}
       <motion.div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[3px] z-50 origin-left pointer-events-none no-print"
+        className="fixed top-0 left-0 right-0 h-[3px] z-40 origin-left pointer-events-none no-print"
         style={{
           scaleX: smoothProgress,
           background: 'linear-gradient(90deg, var(--hubs-primary), var(--hubs-accent))',

@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { AppearancePanel } from './components/AppearancePanel';
+import { CulturalDivider } from './components/CulturalMotifs';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ToastBanner, type ToastMessage } from './components/ToastBanner';
@@ -81,9 +82,13 @@ export default function App() {
 
           <SurveyProblemsSection />
 
+          <CulturalDivider />
+
           <BenefitsSection hapticsEnabled={preferences.hapticsEnabled} />
 
           <FeaturesSection hapticsEnabled={preferences.hapticsEnabled} />
+
+          <CulturalDivider />
 
           <MediaGallerySection hapticsEnabled={preferences.hapticsEnabled} />
 
@@ -100,6 +105,8 @@ export default function App() {
             onNotify={notify}
           />
 
+          <CulturalDivider />
+
           <ParticipationSection
             hapticsEnabled={preferences.hapticsEnabled}
             onNotify={notify}
@@ -109,6 +116,8 @@ export default function App() {
             hapticsEnabled={preferences.hapticsEnabled}
             onNotify={notify}
           />
+
+          <CulturalDivider />
 
           <TimelineBudgetSection />
 

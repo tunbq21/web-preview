@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Expand, Play, Video, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ResilientImage } from '../components/ResilientImage';
@@ -49,6 +50,8 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
 
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') {
@@ -63,7 +66,10 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [lightboxIndex, filteredItems.length]);
 
   const handleLoadPreviewVideo = (e: React.FormEvent) => {
@@ -261,6 +267,19 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
                   Nạp video
                 </button>
               </div>
+              {activeEmbedUrl && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    triggerHaptic('light', hapticsEnabled);
+                    setActiveEmbedUrl(null);
+                    setCustomVideoUrl('');
+                  }}
+                  className="text-xs font-semibold underline text-slate-600 dark:text-slate-300 hover:opacity-80"
+                >
+                  Quay lại video Demo tích hợp sẵn
+                </button>
+              )}
               {videoInputError && (
                 <p className="text-xs text-red-600 dark:text-red-400">{videoInputError}</p>
               )}
@@ -277,6 +296,17 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
+              ) : MEDIA_CONFIG.localDemoVideoUrl ? (
+                <video
+                  src={MEDIA_CONFIG.localDemoVideoUrl}
+                  poster={MEDIA_CONFIG.videoCoverUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover bg-slate-950"
+                >
+                  Trình duyệt của bạn chưa hỗ trợ phát video HTML5.
+                </video>
               ) : (
                 <div className="relative w-full h-full">
                   <ResilientImage
@@ -309,83 +339,87 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
         </motion.div>
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {activeLightboxItem && lightboxIndex !== null && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm no-print"
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeLightboxItem.title}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.18 }}
-              className="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl"
-            >
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
-                <div className="min-w-0">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {activeLightboxItem.category} · {lightboxIndex + 1}/{filteredItems.length}
-                  </p>
-                  <h3 className="text-sm sm:text-base font-bold truncate text-slate-950 dark:text-white">
-                    {activeLightboxItem.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(null)}
-                  aria-label="Đóng hộp xem ảnh"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+      {/* Lightbox Modal (portaled to document.body to stay above sticky Navbar) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeLightboxItem && lightboxIndex !== null && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm no-print"
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeLightboxItem.title}
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.18 }}
+                  className="relative w-full max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl"
                 >
-                  <X className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="relative aspect-[16/10] bg-slate-950">
-                <ResilientImage
-                  src={activeLightboxItem.imageUrl}
-                  alt={activeLightboxItem.alt}
-                  eager
-                  className="w-full h-full object-contain"
-                />
-                {filteredItems.length > 1 && (
-                  <>
+                  <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {activeLightboxItem.category} · {lightboxIndex + 1}/{filteredItems.length}
+                      </p>
+                      <h3 className="text-sm sm:text-base font-bold truncate text-slate-950 dark:text-white">
+                        {activeLightboxItem.title}
+                      </h3>
+                    </div>
                     <button
                       type="button"
-                      onClick={() =>
-                        setLightboxIndex(
-                          (lightboxIndex - 1 + filteredItems.length) % filteredItems.length
-                        )
-                      }
-                      aria-label="Ảnh trước"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-full bg-slate-950/75 text-white flex items-center justify-center hover:bg-slate-950"
+                      onClick={() => setLightboxIndex(null)}
+                      aria-label="Đóng hộp xem ảnh"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
                     >
-                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                      <X className="w-5 h-5" aria-hidden="true" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxIndex((lightboxIndex + 1) % filteredItems.length)
-                      }
-                      aria-label="Ảnh tiếp theo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-full bg-slate-950/75 text-white flex items-center justify-center hover:bg-slate-950"
-                    >
-                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                    </button>
-                  </>
-                )}
-              </div>
+                  </div>
 
-              <div className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
-                {activeLightboxItem.caption}
+                  <div className="relative aspect-[16/10] bg-slate-950">
+                    <ResilientImage
+                      src={activeLightboxItem.imageUrl}
+                      alt={activeLightboxItem.alt}
+                      eager
+                      className="w-full h-full object-contain"
+                    />
+                    {filteredItems.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxIndex(
+                              (lightboxIndex - 1 + filteredItems.length) % filteredItems.length
+                            )
+                          }
+                          aria-label="Ảnh trước"
+                          className="absolute left-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-full bg-slate-950/75 text-white flex items-center justify-center hover:bg-slate-950"
+                        >
+                          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLightboxIndex((lightboxIndex + 1) % filteredItems.length)
+                          }
+                          aria-label="Ảnh tiếp theo"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 min-h-[44px] min-w-[44px] rounded-full bg-slate-950/75 text-white flex items-center justify-center hover:bg-slate-950"
+                        >
+                          <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
+                    {activeLightboxItem.caption}
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          </div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 };

@@ -3,8 +3,8 @@ import type { AccentPreset, AppearancePreferences } from '../types/hubs';
 export const ACCENT_PRESETS: AccentPreset[] = [
   {
     id: 'ulis-blue',
-    name: 'ULIS Blue',
-    primary: '#1d4ed8',
+    name: 'ULIS Bright',
+    primary: '#2563eb',
     accent: '#f97316',
   },
   {
@@ -40,9 +40,9 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 ];
 
 export const DEFAULT_APPEARANCE: AppearancePreferences = {
-  mode: 'system',
+  mode: 'light',
   presetId: 'ulis-blue',
-  primaryColor: '#1d4ed8',
+  primaryColor: '#2563eb',
   accentColor: '#f97316',
   hapticsEnabled: true,
 };

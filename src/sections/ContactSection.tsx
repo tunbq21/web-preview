@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ExternalLink, MapPin, MessageSquarePlus, Phone, Users } from 'lucide-react';
+import { ArrowRight, ExternalLink, Mail, MapPin, MessageSquarePlus, Phone, Users } from 'lucide-react';
 import { PROJECT_INFO } from '../data/project';
 
 export const ContactSection: React.FC = () => {
@@ -45,6 +45,15 @@ export const ContactSection: React.FC = () => {
                     <p className="text-xs text-slate-500 dark:text-slate-400">Điện thoại</p>
                     <p className="font-mono-tabular font-medium text-slate-900 dark:text-slate-100">
                       {PROJECT_INFO.phonePlaceholder}
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Mail className="w-4 h-4 shrink-0 mt-1 text-slate-500" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Email liên hệ</p>
+                    <p className="font-medium text-slate-900 dark:text-slate-100 break-all">
+                      {PROJECT_INFO.emailPlaceholder}
                     </p>
                   </div>
                 </li>
@@ -101,7 +110,6 @@ export const ContactSection: React.FC = () => {
                 title="Bản đồ Trường Đại học Ngoại ngữ – ĐHQGHN (Số 2 Phạm Văn Đồng)"
                 src="https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Ngo%E1%BA%A1i+ng%E1%BB%AF+-+%C4%90HQGHN,+S%E1%BB%91+2+Ph%E1%BA%A1m+V%C4%83n+%C4%90%E1%BB%93ng,+C%E1%BA%A7u+Gi%E1%BA%A5y,+H%C3%A0+N%E1%BB%99i&output=embed"
                 className="w-full h-full border-0"
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Pause, Play, QrCode } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { CulturalCornerOrnaments, HeritageWatermark } from '../components/CulturalMotifs';
 import { HubsLogo } from '../components/HubsLogo';
 import { MotionTiltCard } from '../components/MotionTiltCard';
 import { ResilientImage } from '../components/ResilientImage';
@@ -74,9 +75,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 hubs-glass rounded-3xl border p-6 sm:p-9 shadow-xl flex flex-col justify-between space-y-7"
+            className="relative overflow-hidden lg:col-span-7 hubs-glass rounded-3xl border p-6 sm:p-9 shadow-xl flex flex-col justify-between space-y-7"
           >
-            <div className="space-y-5">
+            <CulturalCornerOrnaments subtle />
+            <HeritageWatermark className="absolute -right-12 -bottom-12 w-64 h-64" />
+            <div className="relative z-10 space-y-5">
               <motion.div
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalendarRange, Wallet } from 'lucide-react';
 import { motion } from 'motion/react';
+import { BudgetDonutChart } from '../components/SurveyCharts';
 import { BUDGET_ITEMS, PROJECT_INFO, TIMELINE_PHASES } from '../data/project';
 
 function formatVnd(amount: number): string {
@@ -127,7 +128,51 @@ export const TimelineBudgetSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <BudgetDonutChart items={BUDGET_ITEMS} total={totalBudget} />
+
+          {/* Mobile Stacked Cards (readable on 390px without horizontal clipping) */}
+          <div className="md:hidden divide-y divide-slate-200/60 dark:divide-slate-700/60">
+            {BUDGET_ITEMS.map((item) => {
+              const pct = (item.amountVnd / totalBudget) * 100;
+              return (
+                <div key={item.id} className="p-4 space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-bold text-slate-950 dark:text-white">
+                      {item.category}
+                    </span>
+                    <span className="font-mono-tabular text-sm font-bold text-slate-950 dark:text-white shrink-0">
+                      {formatVnd(item.amountVnd)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 text-pretty leading-relaxed">
+                    {item.description}
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-1.5 flex-1 rounded-full bg-slate-200/80 dark:bg-slate-800/80 overflow-hidden">
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: 'var(--hubs-primary)',
+                        }}
+                      />
+                    </div>
+                    <span className="font-mono-tabular text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      {pct.toFixed(0)}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+            <div className="p-4 bg-white/50 dark:bg-slate-950/40 flex items-center justify-between text-sm font-bold">
+              <span className="text-slate-950 dark:text-white">Tổng ngân sách dự kiến</span>
+              <span className="font-mono-tabular" style={{ color: 'var(--hubs-primary)' }}>
+                {formatVnd(totalBudget)}
+              </span>
+            </div>
+          </div>
+
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-slate-700/60 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/40 dark:bg-slate-950/30">

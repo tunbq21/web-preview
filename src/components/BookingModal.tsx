@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Clock, PlugZap, SunMedium, Users, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -24,6 +25,14 @@ interface BookingModalProps {
   onConfirmBooking: (record: BookingRecord) => void;
 }
 
+function getDefaultBookingDateIso(): string {
+  const todayIso = getTodayLocalIso();
+  const hasSlotToday = AVAILABLE_TIME_SLOTS.slice(0, -1).some((slot) =>
+    isStartTimeValidForDate(todayIso, slot)
+  );
+  return hasSlotToday ? todayIso : getMaxBookingDateIso(1);
+}
+
 function getDefaultTimeRange(dateIso: string): { startTime: string; endTime: string } {
   const validStarts = AVAILABLE_TIME_SLOTS.slice(0, -1).filter((slot) =>
     isStartTimeValidForDate(dateIso, slot)
@@ -44,8 +53,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [submitting, setSubmitting] = useState(false);
 
   const todayIso = getTodayLocalIso();
+  const defaultDateIso = useMemo(() => getDefaultBookingDateIso(), []);
   const maxDateIso = getMaxBookingDateIso(7);
-  const defaultTimes = useMemo(() => getDefaultTimeRange(todayIso), [todayIso]);
+  const defaultTimes = useMemo(() => getDefaultTimeRange(defaultDateIso), [defaultDateIso]);
 
   const schema = useMemo(() => createBookingSchema(seat?.capacity || 1), [seat?.capacity]);
 
@@ -63,7 +73,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       studentId: '',
       email: '',
       phone: '',
-      date: todayIso,
+      date: defaultDateIso,
       startTime: defaultTimes.startTime,
       endTime: defaultTimes.endTime,
       guests: seat?.capacity && seat.capacity > 1 ? 2 : 1,
@@ -73,7 +83,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   useEffect(() => {
     if (!seat) return;
-    const d = getTodayLocalIso();
+    const d = getDefaultBookingDateIso();
     const times = getDefaultTimeRange(d);
     reset({
       fullName: '',
@@ -90,11 +100,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   useEffect(() => {
     if (!seat) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [seat, onClose]);
 
   const watchedDate = watch('date');
@@ -176,7 +191,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     triggerHaptic('error', hapticsEnabled);
   };
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {seat && room && (
         <div
@@ -481,4 +496,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(modalContent, document.body);
 };

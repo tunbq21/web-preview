@@ -204,7 +204,7 @@ export const MediaGallerySection: React.FC<MediaGallerySectionProps> = ({ haptic
                 <figcaption className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2">
                   <div>
                     <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      {item.category} · Ảnh minh họa ý tưởng
+                      {item.category} · {item.isConceptPlaceholder ? 'Ảnh minh họa ý tưởng' : 'Ảnh thực tế tại ULIS'}
                     </p>
                     <h3 className="mt-1 text-base font-bold text-slate-950 dark:text-white">
                       {item.title}

@@ -332,7 +332,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
             </MotionTiltCard>
             <p className="mt-2.5 px-1 text-[11px] text-slate-600 dark:text-slate-300">
-              Ảnh minh họa ý tưởng không gian · Số chỗ hiển thị từ dữ liệu Demo cục bộ.
+              Ảnh thực tế không gian Homies ULIS · Số chỗ hiển thị từ dữ liệu Demo cục bộ.
             </p>
           </motion.div>
         </div>

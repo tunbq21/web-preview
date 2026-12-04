@@ -62,6 +62,9 @@ export const TeamSection: React.FC = () => {
                     <h3 className="text-base font-bold text-slate-950 dark:text-white">
                       {member.fullName}
                     </h3>
+                    <p className="font-mono-tabular text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      MSSV: {member.studentId}
+                    </p>
                     <p
                       className="text-xs font-semibold mt-1"
                       style={{ color: toneColor }}

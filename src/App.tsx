@@ -18,7 +18,6 @@ import { MediaGallerySection } from './sections/MediaGallerySection';
 import { ParticipationSection } from './sections/ParticipationSection';
 import { SurveyProblemsSection } from './sections/SurveyProblemsSection';
 import { TeamSection } from './sections/TeamSection';
-import { TimelineBudgetSection } from './sections/TimelineBudgetSection';
 import type { RoomId } from './types/hubs';
 
 export default function App() {
@@ -118,8 +117,6 @@ export default function App() {
           />
 
           <CulturalDivider />
-
-          <TimelineBudgetSection />
 
           <TeamSection />
 

@@ -28,7 +28,6 @@ export const NAV_LINKS = [
   { href: '#dat-cho-demo', label: 'Đặt chỗ Demo' },
   { href: '#tham-gia', label: 'Tham gia' },
   { href: '#danh-gia', label: 'Đánh giá' },
-  { href: '#ke-hoach', label: 'Kế hoạch' },
   { href: '#doi-ngu', label: 'Đội ngũ' },
   { href: '#lien-he', label: 'Liên hệ' },
 ];
@@ -91,8 +90,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a href="#dat-cho-demo" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
               Đặt chỗ Demo
             </a>
-            <a href="#ke-hoach" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
-              Kế hoạch
+            <a href="#danh-gia" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
+              Đánh giá
             </a>
             <a href="#lien-he" className="hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0">
               Liên hệ

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { SurveyCharts } from '../components/SurveyCharts';
 import { PROJECT_INFO, SURVEY_STATS } from '../data/project';
 import { prefersReducedMotion } from '../utils/haptics';
 
@@ -184,9 +183,6 @@ export const SurveyProblemsSection: React.FC = () => {
             })}
           </div>
         </div>
-
-        {/* Visual Survey Charts */}
-        <SurveyCharts />
       </div>
     </section>
   );

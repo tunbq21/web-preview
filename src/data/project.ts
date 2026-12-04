@@ -53,6 +53,7 @@ export const PROJECT_INFO = {
   address: 'Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội',
   phonePlaceholder: '08xx xxx xxx (Minh họa)',
   emailPlaceholder: 'hubs.ulis@example.com (Minh họa)',
+  receiverEmail: 'letu4030@gmail.com',
   fanpagePlaceholder: 'https://facebook.com/hubs-ulis-demo',
   surveySampleSize: 115,
   totalBudgetVnd: 5_000_000,

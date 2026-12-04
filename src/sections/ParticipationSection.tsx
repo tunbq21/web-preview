@@ -3,7 +3,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, ClipboardCheck, Send } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { PROJECT_INFO } from '../data/project';
 import type { ParticipationSubmission, ParticipationType } from '../types/hubs';
+import { submitToReceiverEmail } from '../utils/formSubmit';
 import { triggerHaptic } from '../utils/haptics';
 import { readStorage, writeStorage } from '../utils/storage';
 
@@ -82,7 +84,6 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
   const selectedType = watch('participationType');
 
   const onSubmit = async (values: ParticipationFormValues) => {
-    await new Promise((r) => window.setTimeout(r, 320));
     const entry: ParticipationSubmission = {
       id: `REG-${Date.now().toString().slice(-6)}`,
       fullName: values.fullName.trim(),
@@ -93,6 +94,16 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
       message: values.message?.trim() || undefined,
       createdAt: new Date().toISOString(),
     };
+
+    const { sentRemote } = await submitToReceiverEmail(PROJECT_INFO.receiverEmail, {
+      subject: `[HUBS ULIS] Đăng ký ${entry.participationType} - ${entry.fullName} (${entry.studentId})`,
+      fullName: entry.fullName,
+      studentId: entry.studentId,
+      email: entry.email,
+      phone: entry.phone,
+      participationType: entry.participationType,
+      message: entry.message,
+    });
 
     const next = [entry, ...submissions];
     setSubmissions(next);
@@ -107,7 +118,12 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
       message: '',
     });
     triggerHaptic('success', hapticsEnabled);
-    onNotify('success', 'Đã ghi nhận đăng ký tham gia hoạt động HUBS (lưu cục bộ trên trình duyệt).');
+    onNotify(
+      'success',
+      sentRemote
+        ? 'Đăng ký đã được gửi về email nhóm HUBS và lưu trên trình duyệt!'
+        : 'Đã ghi nhận đăng ký trên trình duyệt (chưa gửi được về email lúc này).'
+    );
   };
 
   return (
@@ -322,7 +338,7 @@ export const ParticipationSection: React.FC<ParticipationSectionProps> = ({
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Dữ liệu đăng ký Demo được lưu cục bộ trên trình duyệt hiện tại.
+                  Thông tin đăng ký sẽ được gửi về email nhóm &amp; lưu bản sao trên trình duyệt.
                 </p>
                 <button
                   type="submit"

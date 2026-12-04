@@ -41,8 +41,8 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 
 export const DEFAULT_APPEARANCE: AppearancePreferences = {
   mode: 'light',
-  presetId: 'ulis-blue',
-  primaryColor: '#2563eb',
-  accentColor: '#f97316',
+  presetId: 'emerald',
+  primaryColor: '#059669',
+  accentColor: '#f59e0b',
   hapticsEnabled: true,
 };

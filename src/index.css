@@ -2,9 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --hubs-primary: #1d4ed8;
+  --hubs-primary: #059669;
   --hubs-primary-contrast: #ffffff;
-  --hubs-accent: #f97316;
+  --hubs-accent: #f59e0b;
   --hubs-accent-contrast: #ffffff;
   --hubs-success: #10b981;
   --hubs-warning: #f59e0b;
